@@ -353,7 +353,7 @@
   <header>
     <span class="stamp">LASER ENGRAVING · PROMPT MAKER</span>
     <h1>내 사진을 <span class="wave">캐릭터로</span>!</h1>
-    <p class="subtitle">버튼만 콕콕 눌러보세요. 레이저 각인에 딱 맞는 흑백 캐릭터 프롬프트가 자동으로 완성돼요.</p>
+    <p class="subtitle">버튼만 콕콕 눌러보세요. 레이저 각인에 딱 맞는 4단계 명암 캐릭터 프롬프트가 자동으로 완성돼요.</p>
   </header>
 
   <div class="banner">
@@ -368,7 +368,7 @@
       <path d="M16.24 7.76l2.83-2.83"></path>
       <circle cx="12" cy="12" r="3"></circle>
     </svg>
-    <div><b>레이저 각인 모드</b> · 결과물은 <b>순흑백·고대비 라인</b>으로 고정돼요. 회색 톤 없이 또렷하게 각인됩니다.</div>
+    <div><b>레이저 각인 모드</b> · 결과물은 <b>4단계 명암</b>으로 단계화돼요. 회색 그라데이션 없이 또렷하게 각인됩니다.</div>
   </div>
 
   <!-- ─── 1단계: 화풍 ─── -->
@@ -444,17 +444,17 @@
    데이터
    ───────────────────────────────────────────── */
 const STYLES = [
-  { key:'lineart',    label:'심플 라인',    emo:'✏️', ko:'순수 검은 라인아트, 굵고 또렷한 외곽선, 채색 없이 흰 배경 위에 검은 선만으로 그린 일러스트', en:'pure black line art, bold and clean outlines, no shading or coloring — only black lines on white' },
-  { key:'tattoo',     label:'타투 라인',    emo:'🖤', ko:'올드스쿨 타투 플래시 스타일, 두꺼운 검은 외곽선, 단색 흑백, 단순화된 형태', en:'old-school tattoo flash style, thick black outlines, pure black and white, simplified shapes' },
-  { key:'sticker',    label:'스티커 라인',  emo:'🏷️', ko:'다이컷 스티커 일러스트, 캐릭터 주변 두꺼운 검은 외곽선, 내부는 단색 흑백 면 처리', en:'die-cut sticker illustration, thick black outlines around the character, flat black-and-white interior' },
-  { key:'mascot',     label:'마스코트',     emo:'🐻', ko:'캐릭터 마스코트 로고 스타일, 단순한 형태, 굵은 검은 라인, 흑백 면 구분', en:'mascot logo style, simple geometric shapes, bold black lines, black-and-white block coloring' },
-  { key:'chibi',      label:'치비 캐릭터',  emo:'🍡', ko:'2등신 치비 SD 캐릭터, 동글동글한 비율, 굵은 검은 외곽선과 흑백 면 채색', en:'2-head-tall chibi SD character, rounded proportions, bold black outlines and black-and-white flat fills' },
-  { key:'woodcut',    label:'목판화',       emo:'🪵', ko:'전통 목판화 스타일, 거친 칼자국 같은 굵은 흑백 대비, 면을 검정 또는 흰색으로만 처리', en:'traditional woodblock print style, rough carved-line aesthetic, stark black-and-white blocks only' },
-  { key:'stencil',    label:'스텐실',       emo:'🎯', ko:'스텐실 아트 스타일, 단순화된 형태, 연결된 검은 면과 흰 면의 강한 대비, 회색 톤 없음', en:'stencil art style, simplified shapes, strong contrast between connected black and white areas, no grays' },
-  { key:'comic-bw',   label:'흑백 만화',    emo:'💥', ko:'클래식 흑백 만화 스타일, 굵은 외곽선, 하프톤 도트 음영, 강한 명암 대비', en:'classic black-and-white comic style, bold outlines, halftone dot shading, high contrast' },
-  { key:'silhouette', label:'실루엣',       emo:'🖤', ko:'순수 검은 실루엣 일러스트, 흰 배경 위 캐릭터의 단순한 검은 형상, 디테일 없음', en:'pure black silhouette illustration, simple black shape of the character on white, no interior details' },
-  { key:'anime-bw',   label:'흑백 애니',    emo:'⚔️', ko:'잉크펜으로 그린 일본 만화 스타일, 또렷한 검은 라인아트, 면을 검정 또는 흰색으로만 처리, 회색 음영 없음', en:'Japanese manga inked style, crisp black line art, areas filled solid black or white only, no gray shading' },
-  { key:'badge',      label:'엠블럼/뱃지',  emo:'🛡️', ko:'엠블럼·뱃지 스타일 캐릭터, 원형이나 방패형 프레임 안에 들어간 단색 흑백 일러스트, 굵은 라인', en:'emblem or badge style character inside a circular or shield frame, monochrome black-and-white illustration, bold lines' },
+  { key:'lineart',    label:'심플 라인',    emo:'✏️', ko:'굵은 검은 라인아트 위주, 필요한 곳에만 4단계 명암(검정·진회색·연회색·흰색)으로 단순하게 음영 처리', en:'bold black line art, with minimal 4-tone shading (black, dark gray, light gray, white) only where needed' },
+  { key:'tattoo',     label:'타투 라인',    emo:'🖤', ko:'올드스쿨 타투 플래시 스타일, 두꺼운 검은 외곽선과 4단계 명암으로 표현되는 단순한 음영', en:'old-school tattoo flash style, thick black outlines with simple 4-level posterized shading' },
+  { key:'sticker',    label:'스티커 라인',  emo:'🏷️', ko:'다이컷 스티커 일러스트, 캐릭터 주변 두꺼운 검은 외곽선, 내부는 4단계 명암의 면 처리', en:'die-cut sticker illustration, thick black outline around the character, interior filled with 4-tone posterized values' },
+  { key:'mascot',     label:'마스코트',     emo:'🐻', ko:'캐릭터 마스코트 로고 스타일, 단순한 형태와 굵은 검은 라인, 4단계 명암으로 입체감 표현', en:'mascot logo style, simple shapes with bold black lines and 4-level posterized values for depth' },
+  { key:'chibi',      label:'치비 캐릭터',  emo:'🍡', ko:'2등신 치비 SD 캐릭터, 동글동글한 비율, 굵은 검은 외곽선과 4단계 명암 음영', en:'2-head-tall chibi SD character, rounded proportions, bold black outlines and 4-tone posterized shading' },
+  { key:'woodcut',    label:'목판화',       emo:'🪵', ko:'전통 목판화 스타일, 거친 칼자국 같은 굵은 명암 대비, 4단계 면 처리', en:'traditional woodblock print style, rough carved aesthetic, posterized to 4 tonal blocks' },
+  { key:'stencil',    label:'스텐실',       emo:'🎯', ko:'스텐실 아트 스타일, 단순화된 형태와 4단계 명암의 강한 대비', en:'stencil art style, simplified shapes with strong 4-level posterized contrast' },
+  { key:'comic-bw',   label:'흑백 만화',    emo:'💥', ko:'클래식 흑백 만화 스타일, 굵은 외곽선, 하프톤 도트 음영, 4단계 명암 대비', en:'classic black-and-white comic style, bold outlines, halftone dot shading at 4 posterized levels' },
+  { key:'silhouette', label:'실루엣',       emo:'🖤', ko:'순수 검은 실루엣 위주의 일러스트, 흰 배경 위 단순한 형상, 디테일 최소화', en:'silhouette-focused illustration on white, simple bold shape, minimal interior detail' },
+  { key:'anime-bw',   label:'흑백 애니',    emo:'⚔️', ko:'잉크펜으로 그린 일본 만화 스타일, 또렷한 검은 라인아트, 면은 4단계 명암으로 셀 셰이딩 처리', en:'Japanese manga inked style, crisp black line art with 4-level cel-shaded posterized values' },
+  { key:'badge',      label:'엠블럼/뱃지',  emo:'🛡️', ko:'엠블럼·뱃지 스타일 캐릭터, 원형/방패형 프레임 안의 4단계 명암 일러스트, 굵은 라인', en:'emblem or badge style character inside a circular/shield frame, 4-tone posterized illustration with bold lines' },
   { key:'minimal',    label:'미니멀 아이콘', emo:'⬛', ko:'극도로 단순화된 아이콘/픽토그램 스타일, 최소한의 검은 선과 면, 흰 배경', en:'extremely minimal icon/pictogram style, minimal black strokes and shapes on white' },
 ];
 
@@ -477,7 +477,7 @@ const SHOTS = [
 const EXTRAS = [
   { key:'thick',    label:'🖊️ 굵은 라인',      ko:'각인이 또렷하게 새겨지도록 모든 외곽선과 디테일을 굵고 분명하게 그릴 것',                                                  en:'thick, prominent linework throughout for clean laser engraving' },
   { key:'simple',   label:'🪞 단순한 형태',    ko:'세밀한 디테일은 생략하고 단순하고 명확한 형태로 표현 (각인에서 잘 살아남는 큰 면적 위주)',                                  en:'simplified shapes with minimal fine detail; favor large readable areas that survive engraving' },
-  { key:'highcon',  label:'⚫ 초고대비',       ko:'중간 회색 톤 없이 검정과 흰색이 칼같이 구분되는 초고대비 (이분법적 흑백)',                                                  en:'extreme high contrast — pure black vs pure white only, with no midtones (strict binary black-and-white)' },
+  { key:'highcon',  label:'⚫ 강한 명암 대비',ko:'명암을 명확하게 구분되도록 강하게 표현 (4단계 명도 사이의 경계가 또렷하게 보이도록)',                                                          en:'strong tonal contrast — sharp boundaries between the 4 posterized levels for clear definition' },
   { key:'frame',    label:'⭕ 원형 프레임',    ko:'캐릭터를 원형 또는 둥근 사각형 프레임 안에 배치 (각인 패치/뱃지용)',                                                       en:'character placed inside a circular or rounded-square frame (engraving patch/badge layout)' },
   { key:'pet',      label:'🐶 옆에 반려동물',  ko:'옆에 같은 화풍의 귀여운 반려동물 함께',                                                                                    en:'with a cute pet companion in the same style' },
   { key:'name',     label:'🏷️ 이름표 공간',   ko:'캐릭터 아래에 이름을 새길 수 있는 빈 리본/배너 영역 (텍스트는 비워둘 것)',                                                en:'leave an empty ribbon or banner area below the character for engraving a name later (no text inside it)' },
@@ -564,12 +564,12 @@ function buildPrompt() {
     if (extrasArr.length) lines.push('• 추가 요소: ' + extrasArr.map(e => e.ko).join(', '));
     lines.push('');
     lines.push('【필수 · 레이저 각인용 출력 규칙 (절대 어기지 말 것)】');
-    lines.push('1. 색상: 컬러를 절대 사용하지 말 것. 이미지는 오직 검정(#000000)과 흰색(#FFFFFF) 두 가지 색만 사용하는 순흑백(monochrome black-and-white)이어야 함.');
-    lines.push('2. 그레이스케일 금지: 회색·연한 음영·그라데이션·블러·소프트 셰이딩을 일절 사용하지 말 것. 모든 면은 완전한 검정 또는 완전한 흰색으로만 채워야 함. 명암 표현이 필요하면 회색 대신 해칭(빗금)이나 점묘(스티플링) 같은 순수 흑백 패턴으로 처리할 것.');
+    lines.push('1. 색상: 컬러를 절대 사용하지 말 것. 이미지는 오직 무채색(grayscale)으로만 표현되어야 함.');
+    lines.push('2. 4단계 명암 (포스터라이즈): 명도는 정확히 4단계로만 표현할 것 — 검정(100%), 진회색(약 66%), 연회색(약 33%), 흰색(0%). 이 4가지 명도 외에는 어떤 중간 톤도 사용하지 말 것. 부드러운 그라데이션·블러·연속적인 셰이딩은 금지이며, 명암은 각 단계가 칼같이 구분되는 포스터라이즈(posterize) 효과로 처리할 것.');
     lines.push('3. 외곽선: 캐릭터의 모든 윤곽과 주요 디테일은 굵고 또렷한 검은 라인으로 그릴 것. 가느다란 선이나 흐릿한 가장자리는 각인에서 사라지므로 금지.');
-    lines.push('4. 대비: 검정과 흰색의 경계는 칼같이 명확해야 하며, 안티앨리어싱으로 인한 회색 픽셀이 발생하지 않도록 깨끗하게 처리할 것.');
-    lines.push('5. 배경: 배경은 반드시 순수한 흰색(#FFFFFF)이어야 하며, 그림자·후광·텍스처·무늬 등 어떤 추가 요소도 절대 포함하지 말 것.');
-    lines.push('6. 디테일: 너무 작거나 세밀한 디테일(가는 머리카락 한 올, 미세한 점 등)은 각인에서 표현되지 않으므로 단순화할 것.');
+    lines.push('4. 명도 경계: 4단계 명도가 서로 만나는 경계는 칼같이 명확해야 하며, 안티앨리어싱이나 부드러운 페더링으로 인한 중간 회색이 발생하지 않도록 깨끗하게 처리할 것.');
+    lines.push('5. 배경: 배경은 반드시 순수한 흰색(0% 명도)이어야 하며, 그림자·후광·텍스처·무늬 등 어떤 추가 요소도 절대 포함하지 말 것.');
+    lines.push('6. 디테일: 너무 작거나 세밀한 디테일(가는 머리카락 한 올, 미세한 점 등)은 각인에서 표현되지 않으므로 단순화할 것. 큰 면적의 명도 블록으로 형태와 입체감을 표현할 것.');
     lines.push('');
     lines.push('인물의 정체성은 유지하되 위 스타일로 자연스럽게 재해석하고, 레이저 각인 규칙은 모두 엄격히 준수해 주세요.');
     return lines.join('\n');
@@ -583,12 +583,12 @@ function buildPrompt() {
     if (extrasArr.length) lines.push('• Extras: ' + extrasArr.map(e => e.en).join(', '));
     lines.push('');
     lines.push('[CRITICAL · LASER ENGRAVING RULES — DO NOT VIOLATE]');
-    lines.push('1. COLOR: Absolutely NO color anywhere. The image must be strictly monochrome — only pure black (#000000) and pure white (#FFFFFF), nothing else.');
-    lines.push('2. NO GRAYSCALE: Do NOT use gray tones, soft shading, gradients, blur, or any midtones whatsoever. Every area must be filled either fully black or fully white. If shading is needed, use pure black-and-white patterns like hatching or stippling — never gray.');
-    lines.push('3. OUTLINES: Draw all character outlines and major details with bold, prominent black lines. Thin or faint lines will disappear when engraved, so avoid them entirely.');
-    lines.push('4. CONTRAST: The boundary between black and white must be razor-sharp. Avoid anti-aliasing artifacts or gray edge pixels — keep edges clean and binary.');
-    lines.push('5. BACKGROUND: Pure white (#FFFFFF) only. No shadows, halos, textures, patterns, or any background elements.');
-    lines.push('6. SIMPLIFY: Omit very fine details (single hair strands, tiny dots, etc.) that would not survive engraving. Favor bold, readable shapes.');
+    lines.push('1. COLOR: Absolutely NO color. The image must be strictly grayscale (achromatic) only.');
+    lines.push('2. 4-LEVEL POSTERIZATION: Use exactly 4 tonal values and nothing in between — pure black (100%), dark gray (~66%), light gray (~33%), and pure white (0%). Do NOT use smooth gradients, blur, or continuous shading anywhere. All shading must be posterized into these 4 discrete levels with razor-sharp boundaries.');
+    lines.push('3. OUTLINES: Draw all character outlines and major details with bold, prominent black lines. Thin or faint lines will disappear when engraved, so avoid them.');
+    lines.push('4. TONAL EDGES: Boundaries between the 4 tonal levels must be razor-sharp. No anti-aliasing, feathering, or intermediate grays at the edges — keep transitions clean and discrete.');
+    lines.push('5. BACKGROUND: Pure white (0% value) only. No shadows, halos, textures, patterns, or any background elements whatsoever.');
+    lines.push('6. SIMPLIFY: Omit very fine details (single hair strands, tiny dots, etc.) that would not survive engraving. Use bold blocks of value to convey form and depth.');
     lines.push('');
     lines.push('Keep the subject recognizable while reinterpreting them in this style, and STRICTLY follow ALL of the engraving rules above.');
     return lines.join('\n');
